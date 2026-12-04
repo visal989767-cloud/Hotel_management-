@@ -1176,6 +1176,9 @@
                             <span class="booking-price-val">${{ number_format($b->total_price, 2) }}</span>
                         </div>
                         <div class="booking-card-actions">
+                            <a href="{{ route('bookings.report', $b) }}" class="booking-action-btn" title="View Booking Report" target="_blank">
+                                <i class="bi bi-file-earmark-text"></i>
+                            </a>
                             <a href="{{ route('bookings.edit', $b) }}" class="booking-action-btn" title="Edit Booking">
                                 <i class="bi bi-pencil"></i>
                             </a>
@@ -1237,6 +1240,9 @@
                             <td>@include('bookings._status', ['status' => $b->status])</td>
                             <td class="text-end">
                                 <div class="d-inline-flex gap-1">
+                                    <a href="{{ route('bookings.report', $b) }}" class="booking-action-btn" title="View Booking Report" target="_blank">
+                                        <i class="bi bi-file-earmark-text"></i>
+                                    </a>
                                     <a href="{{ route('bookings.edit', $b) }}" class="booking-action-btn" title="Edit Booking">
                                         <i class="bi bi-pencil"></i>
                                     </a>
