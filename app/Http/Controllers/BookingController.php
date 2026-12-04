@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Guest;
 use App\Models\Room;
+use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
@@ -71,6 +72,17 @@ class BookingController extends Controller
     public function edit(Booking $booking)
     {
         return view('bookings.form', $this->formData($booking));
+    }
+
+    public function report(Booking $booking)
+    {
+        $booking->load(['guest', 'room.roomType']);
+        $settings = SiteSetting::query()->first();
+
+        return view('bookings.report', [
+            'booking' => $booking,
+            'settings' => $settings,
+        ]);
     }
 
     public function update(Request $request, Booking $booking)

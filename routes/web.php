@@ -32,6 +32,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('guests', GuestController::class)
         ->parameters(['guests' => 'guest'])
         ->except('show');
+    Route::get('/bookings/{booking}/report', [BookingController::class, 'report'])
+        ->name('bookings.report');
     Route::resource('bookings', BookingController::class)
         ->parameters(['bookings' => 'booking'])
         ->except('show');
