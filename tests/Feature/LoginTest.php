@@ -10,6 +10,18 @@ class LoginTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_login_form_uses_https_when_forwarded_by_vercel(): void
+    {
+        $this->withServerVariables([
+            'HTTP_HOST' => 'hotel123-six.vercel.app',
+            'REMOTE_ADDR' => '127.0.0.1',
+        ])
+            ->withHeader('X-Forwarded-Proto', 'https')
+            ->get('/login')
+            ->assertOk()
+            ->assertSee('action="https://localhost/login"', false);
+    }
+
     public function test_successful_login_shows_loading_screen_before_dashboard(): void
     {
         $user = User::factory()->create([
