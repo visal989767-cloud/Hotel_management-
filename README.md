@@ -66,6 +66,9 @@ environment variables in Vercel:
 - `DB_CONNECTION=mysql`
 - `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`
 
+The Laravel bootstrap trusts Vercel's forwarded HTTPS scheme so generated form
+actions and links use HTTPS.
+
 Run `php artisan migrate --force` against that database before serving traffic.
 Do not run migrations as part of container startup; Vercel may start multiple
 instances. Set the three file/sync driver variables above explicitly, even if
